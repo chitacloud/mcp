@@ -3,7 +3,7 @@ package mcpservertypes
 // MCPRegistry interface defines the contract for MCP tool registrationuld implement
 type MCPRegistry interface {
 	// GetTools returns a list of registered tools
-	GetTools() []MCPToolDefinition
+	GetTools() []MCPToolDefinition[any, any]
 	// GetServerName returns the name of the MCP server
 	GetServerName() string
 	// GetServerDescription returns the description of the MCP server
@@ -13,9 +13,9 @@ type MCPRegistry interface {
 }
 
 // MCPToolDefinition represents a tool definition
-type MCPToolDefinition struct {
+type MCPToolDefinition[T, R any] struct {
 	Name        string
 	Description string
 	// Handler is the actual function with any signature
-	Handler func(...any) (any, error)
+	Handler func(T) (R, error)
 }
