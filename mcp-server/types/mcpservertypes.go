@@ -17,5 +17,5 @@ type MCPToolDefinition struct {
 	Name        string
 	Description string
 	// Handler is the actual function with any signature
-	Handler func()
+	Handler func(...any) (any, error)
 }
